@@ -1,0 +1,182 @@
+use CRUD_DB
+switched to db CRUD_DB
+db.createCollection("user")
+{ ok: 1 }
+db.user.insertMany([{name:"tom",age:24,country:"USA",email:"abc@gmail.com"},{name:"jerry",age:34,country:"INDIA",email:"xyz@fmail.com"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a15c3d3f0afcdbff8b40805'),
+    '1': ObjectId('6a15c3d3f0afcdbff8b40806')
+  }
+}
+db.user.find()
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40805'),
+  name: 'tom',
+  age: 24,
+  country: 'USA',
+  email: 'abc@gmail.com'
+}
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 34,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+db.user.find({age:{$gt:25,$lt:35}})
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 34,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+db.user.find({country:"USA"})
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40805'),
+  name: 'tom',
+  age: 24,
+  country: 'USA',
+  email: 'abc@gmail.com'
+}
+db.user.updateOne({email:"abc@gmail.com"})
+MongoInvalidArgumentError: Update document requires atomic operators
+db.user.updateOne({name:"tom" }{$set: email:"pqr@gmail.com"}})
+SyntaxError: Unexpected token, expected "," (1:31)
+
+> 1 | db.user.updateOne({name:"tom" }{$set: email:"pqr@gmail.com"}})
+    |                                ^
+db.user.updateOne({name:"tom" }{$set: {email:"pqr@gmail.com"}})
+SyntaxError: Unexpected token, expected "," (1:31)
+
+> 1 | db.user.updateOne({name:"tom" }{$set: {email:"pqr@gmail.com"}})
+    |                                ^
+db.user.updateOne({name:"tom" },{$set: {email:"pqr@gmail.com"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.user.find()
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40805'),
+  name: 'tom',
+  age: 24,
+  country: 'USA',
+  email: 'pqr@gmail.com'
+}
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 34,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+db.user.deleteOne({name:"tom"})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.user.find()
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 34,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+db.user.insertMany([{name:"tom",age:24,country:"USA",email:"abc@gmail.com"},{name:"herry",age:34,country:"INDIA",email:"xyz@fmail.com"},{name:"john",age:32,country:"korea",email:"acb@gmail.com"},{name:"peter",age:28,country:"Japan",email:"fgh@gmail.com"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a15d4b3f0afcdbff8b40807'),
+    '1': ObjectId('6a15d4b3f0afcdbff8b40808'),
+    '2': ObjectId('6a15d4b3f0afcdbff8b40809'),
+    '3': ObjectId('6a15d4b3f0afcdbff8b4080a')
+  }
+}
+db.user.updateMany({age:{$gt:30}},{$inc:{age:1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.user.find()
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 35,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b40807'),
+  name: 'tom',
+  age: 24,
+  country: 'USA',
+  email: 'abc@gmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b40808'),
+  name: 'herry',
+  age: 35,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b40809'),
+  name: 'john',
+  age: 33,
+  country: 'korea',
+  email: 'acb@gmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b4080a'),
+  name: 'peter',
+  age: 28,
+  country: 'Japan',
+  email: 'fgh@gmail.com'
+}
+db.user.deleteMany({age:{$lt:25}})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.user.find()
+{
+  _id: ObjectId('6a15c3d3f0afcdbff8b40806'),
+  name: 'jerry',
+  age: 35,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b40808'),
+  name: 'herry',
+  age: 35,
+  country: 'INDIA',
+  email: 'xyz@fmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b40809'),
+  name: 'john',
+  age: 33,
+  country: 'korea',
+  email: 'acb@gmail.com'
+}
+{
+  _id: ObjectId('6a15d4b3f0afcdbff8b4080a'),
+  name: 'peter',
+  age: 28,
+  country: 'Japan',
+  email: 'fgh@gmail.com'
+}
+CRUD_DB
+
+
